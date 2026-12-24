@@ -43,7 +43,17 @@ export function SnowfallOverlay() {
 
     let width = window.innerWidth;
     let height = window.innerHeight;
+    let bottomOffset = 0;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const measureBottomOffset = () => {
+      const bar = document.getElementById("mobile-sticky-bar");
+      if (!bar) return 0;
+      const rect = bar.getBoundingClientRect();
+      return rect.height > 0 ? rect.height : 0;
+    };
+
+    const getFloorY = () => height - bottomOffset;
 
     let cols = Math.ceil(width / COL_WIDTH) + 1;
     let pile = new Float32Array(cols);
@@ -51,9 +61,11 @@ export function SnowfallOverlay() {
     const flakes: Flake[] = [];
 
     const seedInitialDrift = () => {
+      const isMobile = width < 768;
       for (let i = 0; i < cols; i++) {
-        const wave =
-          Math.sin(i * 0.08) * 3 + Math.cos(i * 0.035) * 2 + 5;
+        const wave = isMobile
+          ? Math.sin(i * 0.12) * 2.5 + Math.cos(i * 0.05) * 1.5 + 4
+          : Math.sin(i * 0.08) * 3 + Math.cos(i * 0.035) * 2 + 5;
         pile[i] = Math.max(0, wave);
       }
     };
@@ -63,6 +75,7 @@ export function SnowfallOverlay() {
       const oldCols = cols;
       width = window.innerWidth;
       height = window.innerHeight;
+      bottomOffset = measureBottomOffset();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -86,10 +99,13 @@ export function SnowfallOverlay() {
     resize();
     seedInitialDrift();
 
+    const maxPileForViewport = () => (width < 768 ? 34 : MAX_PILE);
+
     for (let i = 0; i < FLAKE_COUNT; i++) {
+      const floorY = getFloorY();
       flakes.push({
         x: Math.random() * width,
-        y: Math.random() * height,
+        y: Math.random() * floorY,
         r: 1.4 + Math.random() * 2.8,
         vy: 0.45 + Math.random() * 0.9,
         vx: (Math.random() - 0.5) * 0.35,
@@ -101,6 +117,7 @@ export function SnowfallOverlay() {
     let lastMouseX: number | null = null;
 
     const sweepAt = (clientX: number, clientY: number) => {
+      const floorY = getFloorY();
       const dx = lastMouseX === null ? 0 : clientX - lastMouseX;
       lastMouseX = clientX;
 
@@ -112,9 +129,9 @@ export function SnowfallOverlay() {
         const distX = cx - clientX;
         if (Math.abs(distX) > BRUSH_RADIUS) continue;
 
-        const pileTopY = height - pile[c];
+        const pileTopY = floorY - pile[c];
         // Allow sweeping when pointer moves close to or inside the snowbank
-        if (clientY >= pileTopY - BRUSH_RADIUS * 0.9) {
+        if (clientY >= pileTopY - BRUSH_RADIUS * 0.9 && clientY <= floorY + 24) {
           const falloff = 1 - Math.abs(distX) / BRUSH_RADIUS;
           const removeAmount = Math.min(pile[c], (4.5 + Math.abs(dx) * 0.16) * falloff);
           if (removeAmount > 0.25) {
@@ -165,9 +182,14 @@ export function SnowfallOverlay() {
 
     const tick = () => {
       time += 0.016;
+      // Keep floor synced in case mobile browser chrome or safe-area bar changes height
+      bottomOffset = measureBottomOffset();
+      const floorY = getFloorY();
+      const maxPile = maxPileForViewport();
+
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Update & draw falling flakes
+      // 1. Update & draw falling flakes (stopping cleanly on top of the fixed bottom bar on mobile)
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
         f.y += f.vy;
@@ -177,26 +199,28 @@ export function SnowfallOverlay() {
         if (f.x > width + 10) f.x = -10;
 
         const col = Math.max(0, Math.min(cols - 1, Math.round(f.x / COL_WIDTH)));
-        const surfaceY = height - pile[col];
+        const surfaceY = floorY - pile[col];
 
         if (f.y >= surfaceY) {
           // Deposit snow smoothly onto the column and its neighbours
           const deposit = f.r * 0.28;
-          pile[col] = Math.min(MAX_PILE, pile[col] + deposit);
-          if (col > 0) pile[col - 1] = Math.min(MAX_PILE, pile[col - 1] + deposit * 0.5);
-          if (col < cols - 1) pile[col + 1] = Math.min(MAX_PILE, pile[col + 1] + deposit * 0.5);
+          pile[col] = Math.min(maxPile, pile[col] + deposit);
+          if (col > 0) pile[col - 1] = Math.min(maxPile, pile[col - 1] + deposit * 0.5);
+          if (col < cols - 1) pile[col + 1] = Math.min(maxPile, pile[col + 1] + deposit * 0.5);
 
           // Recycle flake back to top
           f.y = -8 - Math.random() * 20;
           f.x = Math.random() * width;
         }
 
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
-        ctx.shadowColor = "rgba(219, 234, 254, 0.85)";
-        ctx.shadowBlur = 4;
-        ctx.fill();
+        if (f.y <= floorY + 2) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+          ctx.shadowColor = "rgba(219, 234, 254, 0.85)";
+          ctx.shadowBlur = 4;
+          ctx.fill();
+        }
       }
 
       ctx.shadowBlur = 0;
@@ -217,30 +241,30 @@ export function SnowfallOverlay() {
         }
       }
 
-      // 3. Draw accumulated bottom snowbank (back icy tint + crisp white crest)
+      // 3. Draw accumulated bottom snowbank sitting directly on floorY (top of mobile sticky bar)
       ctx.beginPath();
-      ctx.moveTo(0, height);
+      ctx.moveTo(0, floorY);
       for (let i = 0; i < cols; i++) {
         const x = i * COL_WIDTH;
-        const y = height - pile[i] * 1.08;
+        const y = floorY - pile[i] * 1.1;
         ctx.lineTo(x, y);
       }
-      ctx.lineTo(width, height);
+      ctx.lineTo(width, floorY);
       ctx.closePath();
-      ctx.fillStyle = "rgba(219, 234, 254, 0.65)";
+      ctx.fillStyle = "rgba(219, 234, 254, 0.72)";
       ctx.fill();
 
       ctx.beginPath();
-      ctx.moveTo(0, height);
+      ctx.moveTo(0, floorY);
       for (let i = 0; i < cols; i++) {
         const x = i * COL_WIDTH;
-        const y = height - pile[i];
+        const y = floorY - pile[i];
         ctx.lineTo(x, y);
       }
-      ctx.lineTo(width, height);
+      ctx.lineTo(width, floorY);
       ctx.closePath();
-      const grad = ctx.createLinearGradient(0, height - MAX_PILE, 0, height);
-      grad.addColorStop(0, "rgba(255, 255, 255, 0.96)");
+      const grad = ctx.createLinearGradient(0, floorY - maxPile, 0, floorY);
+      grad.addColorStop(0, "rgba(255, 255, 255, 0.98)");
       grad.addColorStop(1, "rgba(241, 245, 249, 0.98)");
       ctx.fillStyle = grad;
       ctx.fill();
