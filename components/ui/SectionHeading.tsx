@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 interface SectionHeadingProps {
   eyebrow?: string;
@@ -28,25 +28,25 @@ export function SectionHeading({
 
   return (
     <div
-      className={`flex flex-col gap-5 ${
+      className={`flex flex-col gap-4 ${
         isCenter
-          ? "items-center text-center max-w-3xl mx-auto"
-          : "md:flex-row md:items-end md:justify-between"
+          ? "items-center text-center max-w-2xl mx-auto"
+          : "md:flex-row md:items-end md:justify-between border-b pb-6 " +
+            (isDark ? "border-white/15" : "border-[#E8E6E2]")
       } ${className}`}
     >
-      <div className={isCenter ? "max-w-2xl" : "max-w-2xl"}>
+      <div className="max-w-2xl">
         {eyebrow && (
-          <div
-            className={`inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em] mb-3 ${
+          <p
+            className={`text-[11px] font-semibold uppercase tracking-[0.18em] mb-2.5 ${
               isDark ? "text-[#F07828]" : "text-[#F07828]"
             }`}
           >
-            <span className="h-[1px] w-7 bg-[#F07828]" aria-hidden="true" />
-            <span>{eyebrow}</span>
-          </div>
+            {eyebrow}
+          </p>
         )}
         <h2
-          className={`font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium leading-[1.15] tracking-tight ${
+          className={`font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-normal leading-[1.12] tracking-[-0.015em] ${
             isDark ? "text-white" : "text-[#172B3D]"
           }`}
         >
@@ -54,7 +54,7 @@ export function SectionHeading({
         </h2>
         {description && (
           <p
-            className={`mt-4 text-base sm:text-[1.05rem] leading-relaxed ${
+            className={`mt-3 text-[0.95rem] sm:text-base leading-relaxed max-w-xl ${
               isDark ? "text-white/75" : "text-[#70757A]"
             }`}
           >
@@ -66,14 +66,14 @@ export function SectionHeading({
       {action && !isCenter && (
         <Link
           href={action.href}
-          className={`group inline-flex items-center gap-2 shrink-0 text-sm font-semibold transition-colors ${
+          className={`group inline-flex items-center gap-2 shrink-0 text-sm font-medium pb-0.5 border-b transition-colors ${
             isDark
-              ? "text-white hover:text-[#F07828]"
-              : "text-[#172B3D] hover:text-[#F07828]"
+              ? "text-white border-white/40 hover:text-[#F07828] hover:border-[#F07828]"
+              : "text-[#172B3D] border-[#172B3D]/30 hover:text-[#F07828] hover:border-[#F07828]"
           }`}
         >
           <span>{action.label}</span>
-          <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
         </Link>
       )}
     </div>

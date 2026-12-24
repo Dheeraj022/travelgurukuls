@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Compass, HeartHandshake, Globe2, ShieldCheck, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { generalFaqs } from "@/data/faqs";
@@ -10,34 +10,34 @@ import { siteConfig } from "@/data/site-config";
 export const metadata: Metadata = {
   title: "About Us | Travel Gurukuls",
   description:
-    "Learn about Travel Gurukuls, an international travel planning company based in Delhi dedicated to thoughtfully planned holidays and personal assistance.",
+    "About Travel Gurukuls — a Delhi-based international travel planning desk focused on clear itineraries, honest recommendations, and personal support.",
   alternates: { canonical: `${siteConfig.siteUrl}/about` },
 };
 
-const values = [
+const principles = [
   {
-    icon: Compass,
-    title: "Thoughtful Curation",
+    number: "01",
+    title: "Real planning, not forwarded templates",
     description:
-      "We focus on balanced pacing, comfortable neighbourhoods, and meaningful local experiences over rushed checklists.",
+      "We start with a conversation about your dates, pace, and budget rather than sending the same stock PDF to everyone.",
   },
   {
-    icon: HeartHandshake,
-    title: "Personal Guidance",
+    number: "02",
+    title: "Honest route & hotel advice",
     description:
-      "Every trip enquiry is handled personally—listening to your preferences, questions, and travel style before proposing options.",
+      "If a destination works better in a different month or deserves an extra night, we’ll say so upfront.",
   },
   {
-    icon: Globe2,
-    title: "Global Perspective",
+    number: "03",
+    title: "Clear paperwork support",
     description:
-      "From nearby Asian islands and Middle Eastern cities to European rail routes, Africa safaris, and Oceania road trips.",
+      "Practical visa checklists and properly aligned flight and hotel itineraries so applications stay straightforward.",
   },
   {
-    icon: ShieldCheck,
-    title: "Clarity & Transparency",
+    number: "04",
+    title: "One desk to call or message",
     description:
-      "Honest recommendations, verified quotations shared directly, and clear inclusions so you know what to expect before departure.",
+      "Direct communication with our Roop Nagar, Delhi office on phone or WhatsApp throughout planning.",
   },
 ];
 
@@ -47,110 +47,102 @@ export default function AboutPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
 
-        {/* Editorial Intro */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#F07828] mb-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F07828] mb-3">
               About Travel Gurukuls
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl font-medium text-[#172B3D] leading-[1.1]">
-              Thoughtful International Travel, Planned Around You.
+            <h1 className="font-serif text-4xl sm:text-5xl font-normal text-[#172B3D] leading-[1.1]">
+              A Delhi travel desk built for better international holidays.
             </h1>
             <div className="mt-6 space-y-4 text-[1rem] leading-relaxed text-[#252525]/85">
               <p>
-                Based in Delhi, <strong>Travel Gurukuls</strong> helps couples,
-                families, and groups turn international travel ideas into smooth,
-                well-paced holidays.
+                At <strong>Travel Gurukuls</strong>, we work with couples,
+                families, and friend groups who want their international trip
+                properly planned without spending weeks comparing conflicting
+                advice online.
               </p>
               <p>
-                Instead of overwhelming you with rigid templates, we start with a
-                conversation: where you want to go, what excites you most, your
-                preferred travel window, and your comfort level. From there, we
-                bring together accommodation recommendations, flights, transfers,
-                sightseeing ideas, and visa guidance into one clear plan.
+                You tell us where you&apos;re leaning, when you can travel, and
+                roughly what you&apos;d like to spend. We put together realistic
+                day-by-day itineraries, recommend neighbourhoods and hotels that
+                actually fit your group, and help keep your visa paperwork tidy.
               </p>
               <p>
-                Whether it is your first trip abroad, a long-awaited honeymoon, a
-                multi-generational family celebration, or a customized group
-                departure, our aim is simple: help you travel better, explore
-                more, and worry less.
+                Whether it&apos;s your first trip abroad, a honeymoon, a family
+                holiday during school break, or a group outing, our goal stays
+                simple: clear advice, no clutter, and a trip that runs smoothly.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/contact#enquiry-form"
-                className="inline-flex items-center gap-2 rounded-full bg-[#F07828] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#D96518] transition-colors"
+                className="inline-flex items-center gap-2 rounded-md bg-[#F07828] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#D96518] transition-colors"
               >
-                <span>Start Planning With Us</span>
+                <span>Talk to our team</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/destinations"
-                className="inline-flex items-center rounded-full border border-[#172B3D] px-7 py-3.5 text-sm font-semibold text-[#172B3D] hover:bg-[#172B3D] hover:text-white transition-colors"
+                className="inline-flex items-center rounded-md border border-[#172B3D]/30 px-6 py-3.5 text-sm font-semibold text-[#172B3D] hover:border-[#172B3D] transition-colors"
               >
-                Explore Destinations
+                Explore destinations
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-6 relative">
-            <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-[#F2EEE6] shadow-xl shadow-[#172B3D]/10">
+          <div className="lg:col-span-6">
+            <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#E8E6E2]">
               <Image
                 src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=80"
-                alt="Golden light over Paris boulevards symbolizing international travel"
+                alt="Golden light over Paris boulevards"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>
-            <div className="mt-4 sm:mt-0 sm:absolute sm:bottom-6 sm:-left-6 bg-white rounded-2xl border border-[#E8E6E2] p-5 shadow-lg max-w-xs">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F07828]">
-                Visit or Call Us
-              </p>
-              <p className="mt-1.5 text-sm font-semibold text-[#172B3D]">
-                {siteConfig.address.line1}
-              </p>
-              <p className="text-xs text-[#70757A]">{siteConfig.address.line2}</p>
+            <div className="mt-5 pt-4 border-t border-[#E8E6E2] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+              <p className="font-medium text-[#172B3D]">{siteConfig.address.full}</p>
+              <a
+                href={siteConfig.phone.href}
+                className="font-semibold text-[#F07828] shrink-0"
+              >
+                {siteConfig.phone.display}
+              </a>
             </div>
           </div>
         </div>
 
-        {/* Core Values */}
-        <div className="mt-24">
-          <div className="max-w-2xl mb-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#F07828] mb-2">
-              Our Approach
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#172B3D]">
-              What Guides Every Itinerary
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {values.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="bg-white rounded-3xl border border-[#E8E6E2] p-6"
-                >
-                  <div className="w-11 h-11 rounded-2xl bg-[#FEF3EA] flex items-center justify-center mb-4">
-                    <Icon className="w-5 h-5 text-[#F07828]" />
-                  </div>
-                  <h3 className="font-serif text-xl text-[#172B3D]">{item.title}</h3>
+        {/* Hairline Principles List */}
+        <div className="mt-24 pt-12 border-t border-[#E8E6E2]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4">
+              <h2 className="font-serif text-3xl text-[#172B3D] font-normal">
+                How we work
+              </h2>
+            </div>
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+              {principles.map((item) => (
+                <div key={item.number} className="pt-4 border-t border-[#E8E6E2]">
+                  <span className="font-serif text-lg text-[#F07828]">
+                    {item.number}
+                  </span>
+                  <h3 className="mt-1 font-serif text-xl text-[#172B3D]">
+                    {item.title}
+                  </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#70757A]">
                     {item.description}
                   </p>
                 </div>
-              );
-            })}
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* General FAQs */}
+        {/* FAQs */}
         <div className="mt-24 max-w-3xl mx-auto">
-          <h2 className="font-serif text-3xl text-[#172B3D] text-center mb-8">
-            Frequently Asked Questions
+          <h2 className="font-serif text-3xl text-[#172B3D] font-normal mb-6">
+            Common Questions
           </h2>
           <FAQAccordion items={generalFaqs} />
         </div>

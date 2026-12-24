@@ -43,17 +43,17 @@ export function DestinationDirectory() {
   return (
     <div>
       {/* Filter Controls */}
-      <div className="bg-white rounded-3xl border border-[#E8E6E2] p-5 sm:p-6 shadow-sm">
+      <div className="border-y border-[#E8E6E2] py-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#70757A]" />
+            <Search className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#70757A]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search countries or cities (e.g., Maldives, Bali, Paris)"
+              placeholder="Search countries or cities (Maldives, Bali, Paris...)"
               aria-label="Search destinations"
-              className="w-full rounded-full border border-[#E8E6E2] bg-[#FAF8F4] pl-11 pr-10 py-3 text-sm text-[#252525] focus:bg-white focus:border-[#F07828] outline-none"
+              className="w-full bg-transparent border-b border-[#172B3D]/20 pl-6 pr-8 py-2.5 text-sm text-[#252525] focus:border-[#F07828] outline-none"
             />
             {searchQuery && (
               <button

@@ -19,14 +19,14 @@ export function Footer() {
               <BrandLogo theme="dark" />
             </Link>
             <p className="text-sm leading-relaxed text-white/70 max-w-sm">
-              Thoughtfully planned international holidays, personalized travel
-              assistance, and curated itineraries tailored to how you love to
-              explore the world.
+              International holiday planning from our desk in Roop Nagar, Delhi.
+              Real itineraries, practical visa guidance, and direct support on
+              phone or WhatsApp.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/contact#enquiry-form"
-                className="inline-flex items-center rounded-full bg-[#F07828] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#D96518] transition-colors"
+                className="inline-flex items-center rounded-md bg-[#F07828] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#D96518] transition-colors"
               >
                 Plan Your Trip
               </Link>
@@ -34,7 +34,7 @@ export function Footer() {
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-4 py-2.5 text-xs font-semibold text-white hover:border-[#25D366] hover:text-[#25D366] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-md border border-white/25 px-4 py-2.5 text-xs font-semibold text-white hover:border-[#25D366] hover:text-[#25D366] transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>WhatsApp</span>

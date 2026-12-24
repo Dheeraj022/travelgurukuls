@@ -20,16 +20,16 @@ export default function ContactPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact Us" }]} />
 
-        <div className="mt-6 max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#F07828] mb-3">
-            Let&apos;s Talk Travel
+        <div className="mt-6 max-w-2xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F07828] mb-2.5">
+            Contact Us
           </p>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-[#172B3D] leading-[1.1]">
-            Plan Your Next Holiday
+          <h1 className="font-serif text-4xl sm:text-5xl font-normal text-[#172B3D] leading-[1.1]">
+            Tell us about your trip
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#70757A] leading-relaxed">
-            Complete the short 6-step enquiry below to share your travel plans,
-            or connect with us directly over WhatsApp, phone, or email.
+          <p className="mt-3 text-base text-[#70757A] leading-relaxed">
+            Fill in the short steps below, or reach our Delhi desk straight away
+            on WhatsApp, phone, or email.
           </p>
         </div>
 
@@ -52,17 +52,17 @@ export default function ContactPage() {
 
           {/* Direct Contact Card */}
           <aside className="lg:col-span-4 space-y-5">
-            <div className="bg-[#172B3D] text-white rounded-3xl p-7 space-y-6">
+            <div className="bg-[#172B3D] text-white rounded-xl p-7 space-y-6">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F07828] mb-2">
-                  Direct Contact
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F07828] mb-2">
+                  Direct Desk
                 </p>
-                <h2 className="font-serif text-2xl sm:text-3xl">
-                  Prefer a Quick Chat?
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal">
+                  Prefer a quick call?
                 </h2>
                 <p className="mt-2 text-sm text-white/75 leading-relaxed">
-                  Speak directly with our travel team to discuss destinations,
-                  seasons, and customized itineraries.
+                  Speak directly with our team about dates, flights, hotels, or
+                  visa paperwork.
                 </p>
               </div>
 

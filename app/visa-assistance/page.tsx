@@ -64,31 +64,30 @@ export default function VisaAssistancePage() {
           items={[{ label: "Home", href: "/" }, { label: "Visa Assistance" }]}
         />
 
-        <div className="mt-6 max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#F07828] mb-3">
-            Travel Readiness
+        <div className="mt-6 max-w-2xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F07828] mb-2.5">
+            Visa Help
           </p>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-[#172B3D] leading-[1.1]">
-            Visa Assistance &amp; Documentation Guidance
+          <h1 className="font-serif text-4xl sm:text-5xl font-normal text-[#172B3D] leading-[1.1]">
+            Visa Assistance &amp; Documentation
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#70757A] leading-relaxed">
-            Preparing paperwork for an international trip does not need to feel
-            confusing. We help you stay organized with clear checklists, timeline
-            guidance, and aligned travel itineraries.
+          <p className="mt-3 text-base text-[#70757A] leading-relaxed">
+            Clear checklists, realistic timelines, and properly aligned flight
+            and hotel itineraries so your visa file stays straightforward.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               href="/contact#enquiry-form"
-              className="inline-flex items-center gap-2 rounded-full bg-[#F07828] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#D96518] transition-colors"
+              className="inline-flex items-center gap-2 rounded-md bg-[#F07828] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#D96518] transition-colors"
             >
-              <span>Request Visa Guidance</span>
+              <span>Request visa guidance</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#1FB858] transition-colors"
+              className="inline-flex items-center gap-2 rounded-md bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#1FB858] transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Ask on WhatsApp</span>

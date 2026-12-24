@@ -107,50 +107,49 @@ export function HeroSection() {
       <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.24em] text-[#F07828] mb-4"
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80 mb-4"
           >
-            <span className="h-[1px] w-8 bg-[#F07828]" aria-hidden="true" />
-            <span>Travel Gurukuls · International Holidays</span>
+            International Holidays · New Delhi
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="font-serif text-4xl sm:text-6xl lg:text-[4.5rem] font-medium text-white leading-[1.06] tracking-tight"
+            transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="font-serif text-4xl sm:text-6xl lg:text-[4.35rem] font-normal text-white leading-[1.06] tracking-[-0.015em]"
           >
             Your Journey Begins With Us.
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 text-base sm:text-lg lg:text-xl text-white/85 leading-relaxed max-w-xl"
+            transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-5 text-base sm:text-lg text-white/85 leading-relaxed max-w-lg"
           >
-            Discover the world with thoughtfully planned holidays, unforgettable
-            experiences and personalized travel assistance.
+            Custom international holidays, practical visa guidance, and direct
+            planning support from our desk in Delhi.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="mt-8 flex flex-wrap items-center gap-3.5"
           >
             <Link
               href="/destinations"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#172B3D] hover:bg-[#FAF8F4] transition-colors"
+              className="inline-flex items-center gap-2 rounded-md bg-white px-6 py-3.5 text-sm font-semibold text-[#172B3D] hover:bg-[#FAF8F4] transition-colors"
             >
               <span>Explore Destinations</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/contact#enquiry-form"
-              className="inline-flex items-center gap-2 rounded-full bg-[#F07828] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#D96518] transition-colors shadow-lg shadow-[#F07828]/25"
+              className="inline-flex items-center gap-2 rounded-md bg-[#F07828] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#D96518] transition-colors"
             >
               <span>Plan My Trip</span>
             </Link>
@@ -187,18 +186,18 @@ export function HeroSection() {
         {/* Compact Trip Search Panel */}
         <motion.form
           onSubmit={handleSearch}
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 lg:mt-14 rounded-3xl bg-white/95 backdrop-blur-md p-3 sm:p-4 shadow-2xl shadow-[#0F1D2B]/30 border border-white/60"
+          transition={{ duration: 0.75, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 lg:mt-12 rounded-xl bg-white/95 backdrop-blur-md p-2.5 sm:p-3 shadow-2xl shadow-[#0F1D2B]/30 border border-white/60"
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
-            <div className="lg:col-span-3 flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-[#FAF8F4] border border-[#E8E6E2]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 items-center">
+            <div className="lg:col-span-3 flex items-center gap-3 px-3 py-2 rounded-lg bg-[#FAF8F4] border border-[#E8E6E2]">
               <MapPin className="w-4 h-4 text-[#F07828] shrink-0" />
               <div className="flex-1 min-w-0">
                 <label
                   htmlFor="hero-destination"
-                  className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#70757A]"
+                  className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#70757A]"
                 >
                   Where to?
                 </label>
@@ -213,14 +212,14 @@ export function HeroSection() {
               </div>
             </div>
 
-            <div className="lg:col-span-2 flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-[#FAF8F4] border border-[#E8E6E2]">
+            <div className="lg:col-span-2 flex items-center gap-3 px-3 py-2 rounded-lg bg-[#FAF8F4] border border-[#E8E6E2]">
               <Calendar className="w-4 h-4 text-[#F07828] shrink-0" />
               <div className="flex-1 min-w-0">
                 <label
                   htmlFor="hero-month"
-                  className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#70757A]"
+                  className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#70757A]"
                 >
-                  Travel Month
+                  Month
                 </label>
                 <select
                   id="hero-month"
@@ -238,12 +237,12 @@ export function HeroSection() {
               </div>
             </div>
 
-            <div className="lg:col-span-2 flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-[#FAF8F4] border border-[#E8E6E2]">
+            <div className="lg:col-span-2 flex items-center gap-3 px-3 py-2 rounded-lg bg-[#FAF8F4] border border-[#E8E6E2]">
               <Users className="w-4 h-4 text-[#F07828] shrink-0" />
               <div className="flex-1 min-w-0">
                 <label
                   htmlFor="hero-travellers"
-                  className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#70757A]"
+                  className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#70757A]"
                 >
                   Travellers
                 </label>
@@ -262,14 +261,14 @@ export function HeroSection() {
               </div>
             </div>
 
-            <div className="lg:col-span-2 flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-[#FAF8F4] border border-[#E8E6E2]">
+            <div className="lg:col-span-2 flex items-center gap-3 px-3 py-2 rounded-lg bg-[#FAF8F4] border border-[#E8E6E2]">
               <Sparkles className="w-4 h-4 text-[#F07828] shrink-0" />
               <div className="flex-1 min-w-0">
                 <label
                   htmlFor="hero-type"
-                  className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#70757A]"
+                  className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#70757A]"
                 >
-                  Holiday Type
+                  Style
                 </label>
                 <select
                   id="hero-type"
@@ -290,7 +289,7 @@ export function HeroSection() {
             <div className="lg:col-span-3 sm:col-span-2">
               <button
                 type="submit"
-                className="w-full h-full min-h-[54px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#172B3D] px-5 py-3.5 text-sm font-semibold text-white hover:bg-[#F07828] transition-colors"
+                className="w-full h-full min-h-[50px] inline-flex items-center justify-center gap-2 rounded-lg bg-[#172B3D] px-5 py-3 text-sm font-semibold text-white hover:bg-[#F07828] transition-colors"
               >
                 <span>Find My Perfect Holiday</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />

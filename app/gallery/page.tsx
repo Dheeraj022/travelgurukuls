@@ -19,26 +19,23 @@ export default function GalleryPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Travel Gallery" }]} />
 
-        <div className="mt-6 max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#F07828] mb-3">
-            Visual Journal
+        <div className="mt-6 max-w-2xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F07828] mb-2.5">
+            Gallery
           </p>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-[#172B3D] leading-[1.1]">
+          <h1 className="font-serif text-4xl sm:text-5xl font-normal text-[#172B3D] leading-[1.1]">
             Travel Inspiration Gallery
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#70757A] leading-relaxed">
-            Coastal sanctuaries, lantern-lit avenues, alpine ridges, and desert
-            horizons to spark ideas for your next international journey.
+          <p className="mt-3 text-base text-[#70757A] leading-relaxed">
+            Beaches, mountain valleys, old towns, and skylines from across the
+            destinations we plan.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
           {galleryItems.map((item) => (
-            <figure
-              key={item.id}
-              className="group bg-white rounded-3xl border border-[#E8E6E2] overflow-hidden shadow-sm hover:shadow-lg transition-shadow"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#F2EEE6]">
+            <figure key={item.id} className="group">
+              <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-[#E8E6E2]">
                 <Image
                   src={item.src}
                   alt={item.alt}
@@ -47,14 +44,14 @@ export default function GalleryPage() {
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <figcaption className="p-5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F07828]">
+              <figcaption className="pt-3 pb-4 border-b border-[#E8E6E2]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F07828]">
                   {item.region} · {item.category}
                 </p>
-                <h2 className="mt-1 font-serif text-2xl text-[#172B3D]">
+                <h2 className="mt-1 font-serif text-xl font-normal text-[#172B3D]">
                   {item.location}
                 </h2>
-                <p className="mt-1.5 text-sm text-[#70757A]">{item.caption}</p>
+                <p className="mt-1 text-sm text-[#70757A]">{item.caption}</p>
               </figcaption>
             </figure>
           ))}

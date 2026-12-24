@@ -52,7 +52,7 @@ export function PackageDirectory() {
   return (
     <div>
       {/* Filter Bar */}
-      <div className="bg-white rounded-3xl border border-[#E8E6E2] p-5 sm:p-6 shadow-sm">
+      <div className="border-y border-[#E8E6E2] py-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           <div className="relative">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#70757A]" />
@@ -62,7 +62,7 @@ export function PackageDirectory() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search destination or package..."
               aria-label="Search holiday packages"
-              className="w-full rounded-xl border border-[#E8E6E2] bg-[#FAF8F4] pl-10 pr-4 py-3 text-sm text-[#252525] focus:bg-white focus:border-[#F07828] outline-none"
+              className="w-full rounded-md border border-[#E8E6E2] bg-white pl-10 pr-4 py-2.5 text-sm text-[#252525] focus:border-[#F07828] outline-none"
             />
           </div>
 
@@ -70,7 +70,7 @@ export function PackageDirectory() {
             value={region}
             onChange={(e) => setRegion(e.target.value as RegionSlug | "all")}
             aria-label="Filter by region"
-            className="rounded-xl border border-[#E8E6E2] bg-[#FAF8F4] px-4 py-3 text-sm text-[#252525] focus:border-[#F07828] outline-none"
+            className="rounded-md border border-[#E8E6E2] bg-white px-4 py-2.5 text-sm text-[#252525] focus:border-[#F07828] outline-none"
           >
             <option value="all">All Regions</option>
             {regions.map((r) => (
@@ -84,7 +84,7 @@ export function PackageDirectory() {
             value={holidayType}
             onChange={(e) => setHolidayType(e.target.value as HolidayType | "all")}
             aria-label="Filter by holiday type"
-            className="rounded-xl border border-[#E8E6E2] bg-[#FAF8F4] px-4 py-3 text-sm text-[#252525] focus:border-[#F07828] outline-none"
+            className="rounded-md border border-[#E8E6E2] bg-white px-4 py-2.5 text-sm text-[#252525] focus:border-[#F07828] outline-none"
           >
             {typeOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -97,7 +97,7 @@ export function PackageDirectory() {
             value={duration}
             onChange={(e) => setDuration(e.target.value)}
             aria-label="Filter by duration"
-            className="rounded-xl border border-[#E8E6E2] bg-[#FAF8F4] px-4 py-3 text-sm text-[#252525] focus:border-[#F07828] outline-none"
+            className="rounded-md border border-[#E8E6E2] bg-white px-4 py-2.5 text-sm text-[#252525] focus:border-[#F07828] outline-none"
           >
             {durationOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>

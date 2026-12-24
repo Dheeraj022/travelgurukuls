@@ -18,17 +18,16 @@ export default function DestinationsPage() {
         <Breadcrumbs
           items={[{ label: "Home", href: "/" }, { label: "Destinations" }]}
         />
-        <div className="mt-6 max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#F07828] mb-3">
+        <div className="mt-6 max-w-2xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F07828] mb-2.5">
             Destination Directory
           </p>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-[#172B3D] leading-[1.1]">
-            Where Would You Like to Go Next?
+          <h1 className="font-serif text-4xl sm:text-5xl font-normal text-[#172B3D] leading-[1.1]">
+            Where would you like to go?
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#70757A] leading-relaxed">
-            Browse our full catalogue of international destinations by region.
-            Destinations with full travel guides open detailed itineraries;
-            other locations can be requested directly through our travel team.
+          <p className="mt-3 text-base text-[#70757A] leading-relaxed">
+            Filter by region or search a specific place. Destinations marked with
+            a guide open full itineraries; others are available on custom enquiry.
           </p>
         </div>
 

@@ -17,17 +17,17 @@ export default function PackagesPage() {
         <Breadcrumbs
           items={[{ label: "Home", href: "/" }, { label: "Holiday Packages" }]}
         />
-        <div className="mt-6 max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#F07828] mb-3">
-            Curated Itineraries
+        <div className="mt-6 max-w-2xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F07828] mb-2.5">
+            Sample Itineraries
           </p>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-[#172B3D] leading-[1.1]">
+          <h1 className="font-serif text-4xl sm:text-5xl font-normal text-[#172B3D] leading-[1.1]">
             Holiday Packages
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#70757A] leading-relaxed">
-            Use these sample itineraries as inspiration. Every holiday is tailored
-            around your travel dates, preferred hotels, and sightseeing pace—with
-            verified pricing shared directly upon enquiry.
+          <p className="mt-3 text-base text-[#70757A] leading-relaxed">
+            Treat these outlines as starting points. We adjust hotels, trip
+            length, and sightseeing around your dates and quote current pricing
+            directly.
           </p>
         </div>
 
