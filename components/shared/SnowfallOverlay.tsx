@@ -1,57 +1,291 @@
-const FLAKES = [
-  { left: "2%", size: 5, delay: "0s", duration: "11s", opacity: 0.7, drift: "22px" },
-  { left: "6%", size: 3, delay: "3.2s", duration: "14s", opacity: 0.55, drift: "-18px" },
-  { left: "10%", size: 6, delay: "1.4s", duration: "12.5s", opacity: 0.75, drift: "26px" },
-  { left: "14%", size: 4, delay: "5.1s", duration: "15s", opacity: 0.6, drift: "-20px" },
-  { left: "18%", size: 3, delay: "2.3s", duration: "10.5s", opacity: 0.5, drift: "15px" },
-  { left: "22%", size: 7, delay: "0.8s", duration: "13.5s", opacity: 0.8, drift: "-28px" },
-  { left: "26%", size: 4, delay: "4.6s", duration: "11.5s", opacity: 0.65, drift: "18px" },
-  { left: "30%", size: 5, delay: "6.2s", duration: "16s", opacity: 0.7, drift: "-22px" },
-  { left: "34%", size: 3, delay: "1.9s", duration: "12s", opacity: 0.55, drift: "16px" },
-  { left: "38%", size: 6, delay: "3.7s", duration: "13s", opacity: 0.75, drift: "-24px" },
-  { left: "42%", size: 4, delay: "0.3s", duration: "10.8s", opacity: 0.6, drift: "20px" },
-  { left: "46%", size: 5, delay: "5.8s", duration: "14.5s", opacity: 0.7, drift: "-18px" },
-  { left: "50%", size: 3, delay: "2.6s", duration: "11.2s", opacity: 0.5, drift: "24px" },
-  { left: "54%", size: 7, delay: "4.1s", duration: "15.5s", opacity: 0.78, drift: "-26px" },
-  { left: "58%", size: 4, delay: "1.1s", duration: "12.2s", opacity: 0.6, drift: "16px" },
-  { left: "62%", size: 5, delay: "6.7s", duration: "13.8s", opacity: 0.72, drift: "-20px" },
-  { left: "66%", size: 3, delay: "3.4s", duration: "10.6s", opacity: 0.55, drift: "22px" },
-  { left: "70%", size: 6, delay: "0.5s", duration: "14.2s", opacity: 0.75, drift: "-24px" },
-  { left: "74%", size: 4, delay: "4.9s", duration: "12.8s", opacity: 0.6, drift: "18px" },
-  { left: "78%", size: 5, delay: "2.1s", duration: "11.8s", opacity: 0.68, drift: "-16px" },
-  { left: "82%", size: 3, delay: "5.4s", duration: "15.2s", opacity: 0.5, drift: "20px" },
-  { left: "86%", size: 6, delay: "1.6s", duration: "13.2s", opacity: 0.76, drift: "-22px" },
-  { left: "90%", size: 4, delay: "3.9s", duration: "11.4s", opacity: 0.62, drift: "24px" },
-  { left: "94%", size: 5, delay: "0.9s", duration: "14.8s", opacity: 0.7, drift: "-18px" },
-  { left: "97%", size: 3, delay: "4.4s", duration: "12.6s", opacity: 0.55, drift: "15px" },
-  { left: "8%", size: 4, delay: "7.1s", duration: "13.4s", opacity: 0.6, drift: "20px" },
-  { left: "28%", size: 5, delay: "7.8s", duration: "12.4s", opacity: 0.65, drift: "-24px" },
-  { left: "48%", size: 4, delay: "6.4s", duration: "15.6s", opacity: 0.62, drift: "18px" },
-  { left: "68%", size: 5, delay: "7.5s", duration: "11.6s", opacity: 0.68, drift: "-20px" },
-  { left: "88%", size: 4, delay: "6.9s", duration: "14.4s", opacity: 0.6, drift: "22px" },
-];
+"use client";
+
+import { useEffect, useRef } from "react";
+
+interface Flake {
+  x: number;
+  y: number;
+  r: number;
+  vy: number;
+  vx: number;
+  phase: number;
+  alpha: number;
+}
+
+interface Puff {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  r: number;
+  life: number;
+  maxLife: number;
+}
+
+const COL_WIDTH = 6;
+const MAX_PILE = 54;
+const FLAKE_COUNT = 55;
+const BRUSH_RADIUS = 68;
 
 export function SnowfallOverlay() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    // Respect prefers-reduced-motion
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    let cols = Math.ceil(width / COL_WIDTH) + 1;
+    let pile = new Float32Array(cols);
+    const puffs: Puff[] = [];
+    const flakes: Flake[] = [];
+
+    const seedInitialDrift = () => {
+      for (let i = 0; i < cols; i++) {
+        const wave =
+          Math.sin(i * 0.08) * 3 + Math.cos(i * 0.035) * 2 + 5;
+        pile[i] = Math.max(0, wave);
+      }
+    };
+
+    const resize = () => {
+      const oldPile = pile;
+      const oldCols = cols;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      cols = Math.ceil(width / COL_WIDTH) + 1;
+      pile = new Float32Array(cols);
+      if (oldCols > 0) {
+        for (let i = 0; i < cols; i++) {
+          const mapped = Math.min(
+            oldCols - 1,
+            Math.floor((i / cols) * oldCols)
+          );
+          pile[i] = oldPile[mapped] || 0;
+        }
+      }
+    };
+
+    resize();
+    seedInitialDrift();
+
+    for (let i = 0; i < FLAKE_COUNT; i++) {
+      flakes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 1.4 + Math.random() * 2.8,
+        vy: 0.45 + Math.random() * 0.9,
+        vx: (Math.random() - 0.5) * 0.35,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.45 + Math.random() * 0.45,
+      });
+    }
+
+    let lastMouseX: number | null = null;
+
+    const sweepAt = (clientX: number, clientY: number) => {
+      const dx = lastMouseX === null ? 0 : clientX - lastMouseX;
+      lastMouseX = clientX;
+
+      const startCol = Math.max(0, Math.floor((clientX - BRUSH_RADIUS) / COL_WIDTH));
+      const endCol = Math.min(cols - 1, Math.ceil((clientX + BRUSH_RADIUS) / COL_WIDTH));
+
+      for (let c = startCol; c <= endCol; c++) {
+        const cx = c * COL_WIDTH;
+        const distX = cx - clientX;
+        if (Math.abs(distX) > BRUSH_RADIUS) continue;
+
+        const pileTopY = height - pile[c];
+        // Allow sweeping when pointer moves close to or inside the snowbank
+        if (clientY >= pileTopY - BRUSH_RADIUS * 0.9) {
+          const falloff = 1 - Math.abs(distX) / BRUSH_RADIUS;
+          const removeAmount = Math.min(pile[c], (4.5 + Math.abs(dx) * 0.16) * falloff);
+          if (removeAmount > 0.25) {
+            pile[c] = Math.max(0, pile[c] - removeAmount);
+
+            // Spawn subtle fluttering snow puffs as you brush
+            if (Math.random() < 0.32 && puffs.length < 90) {
+              puffs.push({
+                x: cx,
+                y: pileTopY,
+                vx: dx * 0.18 + (Math.random() - 0.5) * 2.2,
+                vy: -1.4 - Math.random() * 2.2,
+                r: 1.5 + Math.random() * 2.6,
+                life: 0,
+                maxLife: 28 + Math.random() * 24,
+              });
+            }
+          }
+        }
+      }
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      sweepAt(e.clientX, e.clientY);
+    };
+
+    const handleMouseLeave = () => {
+      lastMouseX = null;
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      const touch = e.touches[0];
+      if (touch) sweepAt(touch.clientX, touch.clientY);
+    };
+
+    const handleTouchEnd = () => {
+      lastMouseX = null;
+    };
+
+    window.addEventListener("resize", resize);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("mouseleave", handleMouseLeave, { passive: true });
+    window.addEventListener("touchmove", handleTouchMove, { passive: true });
+    window.addEventListener("touchend", handleTouchEnd, { passive: true });
+
+    let rafId = 0;
+    let time = 0;
+
+    const tick = () => {
+      time += 0.016;
+      ctx.clearRect(0, 0, width, height);
+
+      // 1. Update & draw falling flakes
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(time * 1.1 + f.phase) * 0.32;
+
+        if (f.x < -10) f.x = width + 10;
+        if (f.x > width + 10) f.x = -10;
+
+        const col = Math.max(0, Math.min(cols - 1, Math.round(f.x / COL_WIDTH)));
+        const surfaceY = height - pile[col];
+
+        if (f.y >= surfaceY) {
+          // Deposit snow smoothly onto the column and its neighbours
+          const deposit = f.r * 0.28;
+          pile[col] = Math.min(MAX_PILE, pile[col] + deposit);
+          if (col > 0) pile[col - 1] = Math.min(MAX_PILE, pile[col - 1] + deposit * 0.5);
+          if (col < cols - 1) pile[col + 1] = Math.min(MAX_PILE, pile[col + 1] + deposit * 0.5);
+
+          // Recycle flake back to top
+          f.y = -8 - Math.random() * 20;
+          f.x = Math.random() * width;
+        }
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        ctx.shadowColor = "rgba(219, 234, 254, 0.85)";
+        ctx.shadowBlur = 4;
+        ctx.fill();
+      }
+
+      ctx.shadowBlur = 0;
+
+      // 2. Gently smooth steep snowbank edges so drifts look organic
+      for (let i = 1; i < cols - 1; i++) {
+        const diffLeft = pile[i] - pile[i - 1];
+        const diffRight = pile[i] - pile[i + 1];
+        if (diffLeft > 4) {
+          const shift = (diffLeft - 4) * 0.14;
+          pile[i] -= shift;
+          pile[i - 1] += shift;
+        }
+        if (diffRight > 4) {
+          const shift = (diffRight - 4) * 0.14;
+          pile[i] -= shift;
+          pile[i + 1] += shift;
+        }
+      }
+
+      // 3. Draw accumulated bottom snowbank (back icy tint + crisp white crest)
+      ctx.beginPath();
+      ctx.moveTo(0, height);
+      for (let i = 0; i < cols; i++) {
+        const x = i * COL_WIDTH;
+        const y = height - pile[i] * 1.08;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(width, height);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(219, 234, 254, 0.65)";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(0, height);
+      for (let i = 0; i < cols; i++) {
+        const x = i * COL_WIDTH;
+        const y = height - pile[i];
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(width, height);
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(0, height - MAX_PILE, 0, height);
+      grad.addColorStop(0, "rgba(255, 255, 255, 0.96)");
+      grad.addColorStop(1, "rgba(241, 245, 249, 0.98)");
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // 4. Draw scattered brush puffs
+      for (let i = puffs.length - 1; i >= 0; i--) {
+        const p = puffs[i];
+        p.life += 1;
+        if (p.life >= p.maxLife) {
+          puffs.splice(i, 1);
+          continue;
+        }
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08; // light gravity
+        p.vx *= 0.96;
+
+        const progress = p.life / p.maxLife;
+        const alpha = (1 - progress) * 0.85;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * (1 - progress * 0.35), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+        ctx.fill();
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", resize);
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseleave", handleMouseLeave);
+      window.removeEventListener("touchmove", handleTouchMove);
+      window.removeEventListener("touchend", handleTouchEnd);
+    };
+  }, []);
+
   return (
-    <div
+    <canvas
+      ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 z-30 pointer-events-none overflow-hidden"
-    >
-      {FLAKES.map((flake, idx) => (
-        <span
-          key={idx}
-          className="site-snowflake"
-          style={{
-            left: flake.left,
-            width: `${flake.size}px`,
-            height: `${flake.size}px`,
-            opacity: flake.opacity,
-            animationDelay: flake.delay,
-            animationDuration: flake.duration,
-            ["--snow-drift" as string]: flake.drift,
-          }}
-        />
-      ))}
-    </div>
+      className="fixed inset-0 z-30 pointer-events-none"
+    />
   );
 }
