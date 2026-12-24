@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-orange: #F07828;
+  --color-orange-dark: #D96518;
+  --color-orange-light: #FEF3EA;
+  --color-navy: #172B3D;
+  --color-navy-light: #223B52;
+  --color-navy-dark: #0F1D2B;
+  --color-cream: #FAF8F4;
+  --color-cream-dark: #F2EEE6;
+  --color-surface: #FFFFFF;
+  --color-charcoal: #252525;
+  --color-muted: #70757A;
+  --color-border: #E8E6E2;
+
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FAF8F4;
+  color: #252525;
+}
+
+body {
+  background-color: #FAF8F4;
+  color: #252525;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-serif);
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid #F07828;
+  outline-offset: 2px;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF8F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D5D1C8;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #172B3D;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Editorial underline link */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Site-wide Christmas snowfall */
+@keyframes site-snowfall {
+  0% {
+    transform: translate3d(0, -12px, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 20px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 105vh, 0);
+  }
+}
+
+.site-snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(219, 234, 254, 0.75) 65%, rgba(191, 219, 254, 0) 100%);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+  will-change: transform;
+  animation: site-snowfall linear infinite;
+}
