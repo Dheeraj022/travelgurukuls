@@ -4,9 +4,22 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { siteConfig } from "@/data/site-config";
 
 export const metadata: Metadata = {
-  title: "International Holiday Packages | Travel Gurukuls",
+  title: "International Tour Packages from India | Travel Gurukuls",
   description:
-    "Browse flexible international holiday package concepts for Maldives, Bali, Dubai, Thailand, Paris, and Egypt—customized to your dates and preferences.",
+    "Browse custom international holiday packages from India & Delhi for Maldives, Bali, Dubai, Thailand, Paris, and Egypt with flexible itineraries.",
+  keywords: [
+    "international tour packages from India",
+    "international holiday packages from Delhi",
+    "foreign tour packages from India",
+    "all inclusive international tour packages",
+    "international tour packages with flight",
+    "honeymoon packages from India",
+    "family tour packages from India",
+    "Maldives water villa package",
+    "Bali couple package from India",
+    "Dubai holiday package from Delhi",
+    "Bangkok Phuket Krabi tour package",
+  ],
   alternates: { canonical: `${siteConfig.siteUrl}/packages` },
 };
 

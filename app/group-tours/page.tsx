@@ -8,6 +8,15 @@ const data = getExperienceBySlug("group-tours")!;
 export const metadata: Metadata = {
   title: data.seoTitle,
   description: data.seoDescription,
+  keywords: [
+    "international group tour packages from India",
+    "group tours from Delhi",
+    "corporate offsite international trips India",
+    "friends international trip packages",
+    "Dubai group tour package",
+    "Vietnam group tour from India",
+    "Azerbaijan Baku group tour",
+  ],
   alternates: { canonical: `${siteConfig.siteUrl}/group-tours` },
 };
 

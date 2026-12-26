@@ -8,6 +8,15 @@ const data = getExperienceBySlug("honeymoon")!;
 export const metadata: Metadata = {
   title: data.seoTitle,
   description: data.seoDescription,
+  keywords: [
+    "international honeymoon packages from India",
+    "honeymoon tour packages from Delhi",
+    "Maldives honeymoon packages",
+    "Bali honeymoon packages",
+    "Switzerland Paris honeymoon package",
+    "Santorini honeymoon from India",
+    "Mauritius honeymoon package",
+  ],
   alternates: { canonical: `${siteConfig.siteUrl}/honeymoon` },
 };
 

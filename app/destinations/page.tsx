@@ -5,9 +5,19 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { siteConfig } from "@/data/site-config";
 
 export const metadata: Metadata = {
-  title: "All International Destinations | Travel Gurukuls",
+  title: "International Destinations from India | Travel Gurukuls",
   description:
-    "Explore international destinations across South Asia, Southeast Asia, East Asia, Middle East, Caucasus, Europe, Africa, the Americas, and Oceania.",
+    "Explore visa-friendly and bucket-list international destinations from India across Asia, Europe, Middle East, Caucasus, Africa, Americas & Oceania.",
+  keywords: [
+    "international destinations from India",
+    "best countries to visit from India",
+    "visa-free countries for Indians",
+    "visa on arrival destinations for Indians",
+    "Asia tour packages from India",
+    "Europe tour packages from India",
+    "Middle East tour packages",
+    "Caucasus tour packages Azerbaijan Georgia",
+  ],
   alternates: { canonical: `${siteConfig.siteUrl}/destinations` },
 };
 

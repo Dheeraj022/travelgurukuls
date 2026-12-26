@@ -38,6 +38,14 @@ export async function generateMetadata({
   return {
     title: `${pkg.title} (${pkg.duration}) | Travel Gurukuls`,
     description: pkg.shortDescription,
+    keywords: [
+      `${pkg.destinationName} tour package from India`,
+      `${pkg.destinationName} package from Delhi`,
+      pkg.title,
+      `${pkg.destinationName} ${pkg.duration} itinerary`,
+      `${pkg.destinationName} holiday package`,
+      ...pkg.holidayTypes.map((t) => `${pkg.destinationName} ${t} package`),
+    ],
     alternates: { canonical: `${siteConfig.siteUrl}/packages/${pkg.slug}` },
     openGraph: {
       title: `${pkg.title} | Travel Gurukuls`,

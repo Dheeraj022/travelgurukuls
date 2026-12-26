@@ -119,19 +119,19 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="font-serif text-4xl sm:text-6xl lg:text-[4.35rem] font-normal text-white leading-[1.06] tracking-[-0.015em]"
+            className="font-serif text-4xl sm:text-6xl lg:text-[4.15rem] font-normal text-white leading-[1.06] tracking-[-0.015em]"
           >
-            Your Journey Begins With Us.
+            International Tour Packages, Planned Around You.
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 text-base sm:text-lg text-white/85 leading-relaxed max-w-lg"
+            className="mt-5 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl"
           >
-            Custom international holidays, practical visa guidance, and direct
-            planning support from our desk in Delhi.
+            Custom holiday packages from Delhi &amp; across India — honeymoons,
+            family trips, visa guidance, and direct WhatsApp support.
           </motion.p>
 
           <motion.div

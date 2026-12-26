@@ -42,8 +42,17 @@ export async function generateMetadata({
   return {
     title:
       destination.seoTitle ||
-      `${destination.name} Tour Packages & Travel Guide | Travel Gurukuls`,
+      `${destination.name} Tour Packages from India | Travel Gurukuls`,
     description: destination.seoDescription || destination.shortDescription,
+    keywords: [
+      `${destination.name} tour packages from India`,
+      `${destination.name} tour packages from Delhi`,
+      `${destination.name} holiday packages`,
+      `${destination.name} honeymoon package`,
+      `${destination.name} itinerary`,
+      `best time to visit ${destination.name}`,
+      `${destination.name} trip from India`,
+    ],
     alternates: {
       canonical: `${siteConfig.siteUrl}/destinations/${destination.slug}`,
     },

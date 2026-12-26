@@ -7,9 +7,20 @@ import { visaFaqs } from "@/data/faqs";
 import { siteConfig, buildWhatsAppUrl } from "@/data/site-config";
 
 export const metadata: Metadata = {
-  title: "Visa Assistance | Travel Gurukuls",
+  title: "Visa Assistance for Indian Travellers | Travel Gurukuls",
   description:
-    "Practical visa documentation guidance and checklist assistance for international holidays including Schengen, UK, Japan, Dubai, Singapore, Vietnam, and Australia.",
+    "Visa documentation checklists and timelines for Indians — Schengen, UK, Japan, Australia, Dubai e-visa, Vietnam e-visa & visa-on-arrival trips.",
+  keywords: [
+    "visa assistance Delhi",
+    "Schengen visa assistance for Indians",
+    "Dubai tourist visa from India",
+    "Vietnam e-visa for Indians",
+    "Japan tourist visa from India",
+    "UK tourist visa assistance Delhi",
+    "Australia tourist visa from India",
+    "visa-free international trips from India",
+    "visa on arrival countries for Indian passport",
+  ],
   alternates: { canonical: `${siteConfig.siteUrl}/visa-assistance` },
 };
 

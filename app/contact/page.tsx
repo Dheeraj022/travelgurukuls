@@ -6,9 +6,16 @@ import { ContactEnquirySection } from "@/components/enquiry/ContactEnquirySectio
 import { siteConfig, buildWhatsAppUrl } from "@/data/site-config";
 
 export const metadata: Metadata = {
-  title: "Contact Us & Plan Your Trip | Travel Gurukuls",
+  title: "Contact & Free Holiday Quote | Travel Gurukuls",
   description:
-    "Request a free customized international holiday quote from Travel Gurukuls. Contact us via our multi-step enquiry form, WhatsApp, phone, or email.",
+    "Request a free quote for international tour packages from India & Delhi. Reach Travel Gurukuls by enquiry form, WhatsApp, phone, or email.",
+  keywords: [
+    "free international holiday quote",
+    "book international tour package Delhi",
+    "Travel Gurukuls contact number",
+    "travel agent WhatsApp Delhi",
+    "custom itinerary enquiry India",
+  ],
   alternates: { canonical: `${siteConfig.siteUrl}/contact` },
 };
 

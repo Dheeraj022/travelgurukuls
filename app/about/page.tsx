@@ -8,9 +8,16 @@ import { generalFaqs } from "@/data/faqs";
 import { siteConfig } from "@/data/site-config";
 
 export const metadata: Metadata = {
-  title: "About Us | Travel Gurukuls",
+  title: "About Travel Gurukuls | Delhi Travel Planners",
   description:
-    "About Travel Gurukuls — a Delhi-based international travel planning desk focused on clear itineraries, honest recommendations, and personal support.",
+    "Meet Travel Gurukuls — a Roop Nagar, Delhi travel agency planning custom international holidays, honeymoons, family trips & visa guidance.",
+  keywords: [
+    "travel agency in Roop Nagar Delhi",
+    "international travel agency in Delhi",
+    "custom trip planner India",
+    "best travel planner North Delhi",
+    "Travel Gurukuls Delhi",
+  ],
   alternates: { canonical: `${siteConfig.siteUrl}/about` },
 };
 

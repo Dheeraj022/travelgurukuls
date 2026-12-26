@@ -1,21 +1,17 @@
 import type { AttributionData } from "@/types";
 
 /**
- * Static-site form service configuration.
+ * Enquiry form endpoint configuration.
  *
- * This project intentionally has NO custom backend or database.
- * Connect a frontend-compatible form endpoint such as Formspree or Getform:
+ * Defaults to the built-in Next.js SMTP API route (`/api/enquiry`) powered by
+ * Nodemailer + Gmail SMTP using server-side environment variables:
+ *   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, ENQUIRY_TO_EMAILS
  *
- *   NEXT_PUBLIC_ENQUIRY_FORM_ENDPOINT=https://formspree.io/f/your-form-id
- *   or
- *   NEXT_PUBLIC_ENQUIRY_FORM_ENDPOINT=https://getform.io/f/your-form-id
- *
- * When this environment variable is not set, the form remains fully usable
- * for validation and step-by-step navigation, but displays a clear
- * configuration message rather than falsely reporting a successful submission.
+ * Optionally override with an external service URL (e.g. Formspree / Getform)
+ * via NEXT_PUBLIC_ENQUIRY_FORM_ENDPOINT.
  */
 export const ENQUIRY_FORM_ENDPOINT =
-  process.env.NEXT_PUBLIC_ENQUIRY_FORM_ENDPOINT?.trim() || "";
+  process.env.NEXT_PUBLIC_ENQUIRY_FORM_ENDPOINT?.trim() || "/api/enquiry";
 
 export function isEnquiryFormConfigured(): boolean {
   return ENQUIRY_FORM_ENDPOINT.length > 0;
