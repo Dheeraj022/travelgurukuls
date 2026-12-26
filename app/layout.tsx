@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/shared/FloatingActions";
+import { JasmineChatbot } from "@/components/shared/JasmineChatbot";
 import { SnowfallOverlay } from "@/components/shared/SnowfallOverlay";
 import { AnalyticsScripts } from "@/components/shared/AnalyticsScripts";
 import { siteConfig } from "@/data/site-config";
@@ -94,6 +95,7 @@ export default function RootLayout({
         <main className="min-h-screen">{children}</main>
         <Footer />
         <FloatingActions />
+        <JasmineChatbot />
         <AnalyticsScripts />
       </body>
     </html>

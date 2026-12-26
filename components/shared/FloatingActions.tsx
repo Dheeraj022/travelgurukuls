@@ -10,17 +10,17 @@ export function FloatingActions() {
 
   return (
     <>
-      {/* Desktop Floating WhatsApp Button */}
+      {/* Desktop Floating WhatsApp Button (stacked cleanly above Jasmine — zero overlap) */}
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Travel Gurukuls on WhatsApp"
+        title="Chat on WhatsApp"
         onClick={() => trackEvent("click_whatsapp", { location: "floating_desktop" })}
-        className="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2.5 rounded-full bg-[#25D366] px-4 py-3 text-white shadow-lg shadow-[#172B3D]/20 hover:bg-[#1FB858] hover:-translate-y-0.5 transition-all duration-200"
+        className="hidden md:flex fixed bottom-[92px] right-6 z-40 w-12 h-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.38)] hover:bg-[#1FB858] hover:scale-105 transition-all duration-200"
       >
         <MessageCircle className="w-5 h-5 fill-current" />
-        <span className="text-sm font-semibold pr-0.5">WhatsApp</span>
       </a>
 
       {/* Mobile Sticky Bottom Action Bar */}
