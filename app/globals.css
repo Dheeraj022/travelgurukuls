@@ -99,3 +99,31 @@ h1, h2, h3, .font-display {
   transform: scaleX(1);
   transform-origin: left;
 }
+
+/* Smooth infinite Google reviews marquee */
+@keyframes reviews-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.reviews-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: reviews-marquee 58s linear infinite;
+  will-change: transform;
+}
+
+.reviews-marquee-wrapper:hover .reviews-marquee-track,
+.reviews-marquee-wrapper:focus-within .reviews-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-marquee-track {
+    animation: none;
+  }
+}

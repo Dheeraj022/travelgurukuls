@@ -5,6 +5,7 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { QuickEnquiryStrip } from "@/components/home/QuickEnquiryStrip";
 import { RegionExplorer } from "@/components/home/RegionExplorer";
 import { ExperienceShowcase } from "@/components/home/ExperienceShowcase";
+import { GoogleReviewsMarquee } from "@/components/home/GoogleReviewsMarquee";
 import { GalleryPreview } from "@/components/home/GalleryPreview";
 import { PackageCard } from "@/components/packages/PackageCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -300,10 +301,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. Travel Inspiration Gallery */}
+      {/* 9. Verified Google Reviews Marquee */}
+      <GoogleReviewsMarquee />
+
+      {/* 10. Travel Inspiration Gallery */}
       <GalleryPreview />
 
-      {/* 10. Closing Lead-Generation Banner */}
+      {/* 11. Closing Lead-Generation Banner */}
       <section className="relative py-24 sm:py-28 overflow-hidden bg-[#0F1D2B]">
         <Image
           src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1800&q=80"
