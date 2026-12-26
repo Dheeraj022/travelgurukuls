@@ -2,7 +2,7 @@ export const siteConfig = {
   brandName: "Travel Gurukuls",
   tagline: "Thoughtfully Planned International Holidays",
   description:
-    "Discover the world with thoughtfully planned international holidays, personalized travel assistance, visa support, and tailor-made itineraries from Travel Gurukuls.",
+    "Plan custom international holidays from Delhi with Travel Gurukuls — personalized itineraries, visa guidance, and direct WhatsApp support.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://travelgurukuls.com",
   referenceWebsite: "https://travelgurukuls.com/",
   phone: {

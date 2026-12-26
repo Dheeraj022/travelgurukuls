@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, MessageCircle, Phone } from "lucide-react";
@@ -13,6 +14,14 @@ import { FadeUp } from "@/components/ui/MotionPrimitives";
 import { getPopularDestinations } from "@/data/destinations";
 import { getFeaturedPackages } from "@/data/packages";
 import { siteConfig, buildWhatsAppUrl } from "@/data/site-config";
+
+export const metadata: Metadata = {
+  title: "International Holidays & Tours | Travel Gurukuls",
+  description: siteConfig.description,
+  alternates: {
+    canonical: siteConfig.siteUrl,
+  },
+};
 
 const planningPrinciples = [
   {

@@ -26,16 +26,29 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: "Travel Gurukuls | Thoughtfully Planned International Holidays",
+    default: "International Holidays & Tours | Travel Gurukuls",
     template: "%s",
   },
   description: siteConfig.description,
+  keywords: [
+    "international tour packages from India",
+    "international holiday packages from Delhi",
+    "Travel Gurukuls",
+    "Bali tour packages",
+    "Maldives honeymoon packages",
+    "Dubai tour packages",
+    "Switzerland tour packages",
+    "custom travel planning",
+    "visa assistance Delhi",
+  ],
+  authors: [{ name: siteConfig.brandName, url: siteConfig.siteUrl }],
+  publisher: siteConfig.brandName,
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: siteConfig.siteUrl,
     siteName: siteConfig.brandName,
-    title: "Travel Gurukuls | Thoughtfully Planned International Holidays",
+    title: "International Holidays & Tours | Travel Gurukuls",
     description: siteConfig.description,
     images: [
       {
@@ -48,7 +61,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Travel Gurukuls | Thoughtfully Planned International Holidays",
+    title: "International Holidays & Tours | Travel Gurukuls",
     description: siteConfig.description,
   },
   robots: {
