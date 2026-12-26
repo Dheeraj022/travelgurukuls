@@ -10,9 +10,11 @@ import { GoogleReviewsMarquee } from "@/components/home/GoogleReviewsMarquee";
 import { GalleryPreview } from "@/components/home/GalleryPreview";
 import { PackageCard } from "@/components/packages/PackageCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { FadeUp } from "@/components/ui/MotionPrimitives";
 import { getPopularDestinations } from "@/data/destinations";
 import { getFeaturedPackages } from "@/data/packages";
+import { generalFaqs } from "@/data/faqs";
 import { siteConfig, buildWhatsAppUrl } from "@/data/site-config";
 
 export const metadata: Metadata = {
@@ -235,8 +237,10 @@ export default function HomePage() {
               </h2>
               <p className="mt-4 text-[0.95rem] sm:text-base leading-relaxed text-[#70757A] max-w-md">
                 Planning an international trip means dozens of small choices—flight
-                connections, hotel neighbourhoods, transfers, and visas. We handle
-                the homework so you can look forward to the trip itself.
+                connections, hotel neighbourhoods, transfers, and visas. From our
+                office in Roop Nagar, Delhi, Travel Gurukuls plans custom holidays
+                across Asia, Europe, the Middle East, Africa, the Americas, and
+                Oceania so you can compare realistic options and travel with clarity.
               </p>
               <div className="mt-7 pt-6 border-t border-[#E8E6E2] flex flex-wrap gap-6 text-sm">
                 <a
@@ -316,7 +320,39 @@ export default function HomePage() {
       {/* 10. Travel Inspiration Gallery */}
       <GalleryPreview />
 
-      {/* 11. Closing Lead-Generation Banner */}
+      {/* 11. Frequently Asked Questions (genuine detail + FAQPage schema) */}
+      <section className="py-20 sm:py-24 bg-white border-t border-[#E8E6E2]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: generalFaqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer,
+                },
+              })),
+            }),
+          }}
+        />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Questions & Answers"
+            title="Before You Start Planning"
+            description="Quick, straightforward answers about custom itineraries, pricing, visa guidance, and how our Delhi desk works."
+            align="center"
+          />
+          <div className="mt-10">
+            <FAQAccordion items={generalFaqs} />
+          </div>
+        </div>
+      </section>
+
+      {/* 12. Closing Lead-Generation Banner */}
       <section className="relative py-24 sm:py-28 overflow-hidden bg-[#0F1D2B]">
         <Image
           src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1800&q=80"

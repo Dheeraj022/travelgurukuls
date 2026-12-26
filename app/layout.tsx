@@ -8,6 +8,7 @@ import { JasmineChatbot } from "@/components/shared/JasmineChatbot";
 import { SnowfallOverlay } from "@/components/shared/SnowfallOverlay";
 import { AnalyticsScripts } from "@/components/shared/AnalyticsScripts";
 import { siteConfig } from "@/data/site-config";
+import { googleReviewsSummary } from "@/data/reviews";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -70,23 +71,57 @@ export const metadata: Metadata = {
   },
 };
 
-const organizationJsonLd = {
+const structuredDataGraph = {
   "@context": "https://schema.org",
-  "@type": "TravelAgency",
-  name: siteConfig.brandName,
-  url: siteConfig.siteUrl,
-  logo: `${siteConfig.siteUrl}/images/travel-gurukuls-logo.png`,
-  description: siteConfig.description,
-  telephone: siteConfig.phone.raw,
-  email: siteConfig.email.display,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: siteConfig.address.line1,
-    addressLocality: siteConfig.address.city,
-    addressRegion: siteConfig.address.region,
-    postalCode: siteConfig.address.postalCode,
-    addressCountry: siteConfig.address.country,
-  },
+  "@graph": [
+    {
+      "@type": ["Organization", "TravelAgency"],
+      "@id": `${siteConfig.siteUrl}/#organization`,
+      name: siteConfig.brandName,
+      url: siteConfig.siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteConfig.siteUrl}/images/travel-gurukuls-logo.png`,
+        width: 200,
+        height: 80,
+      },
+      image: `${siteConfig.siteUrl}/images/travel-gurukuls-logo.png`,
+      description: siteConfig.description,
+      telephone: siteConfig.phone.raw,
+      email: siteConfig.email.display,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: siteConfig.address.line1,
+        addressLocality: siteConfig.address.city,
+        addressRegion: siteConfig.address.region,
+        postalCode: siteConfig.address.postalCode,
+        addressCountry: siteConfig.address.country,
+      },
+      areaServed: {
+        "@type": "Country",
+        name: "India",
+      },
+      sameAs: [googleReviewsSummary.googleMapsUrl, googleReviewsSummary.shareUrl],
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: googleReviewsSummary.rating.toString(),
+        reviewCount: googleReviewsSummary.totalReviews.toString(),
+        bestRating: "5",
+        worstRating: "1",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.siteUrl}/#website`,
+      url: siteConfig.siteUrl,
+      name: siteConfig.brandName,
+      description: siteConfig.description,
+      inLanguage: "en-IN",
+      publisher: {
+        "@id": `${siteConfig.siteUrl}/#organization`,
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -100,7 +135,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
+            __html: JSON.stringify(structuredDataGraph),
           }}
         />
         <Header />
